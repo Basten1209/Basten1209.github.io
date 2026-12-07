@@ -28,6 +28,23 @@ function Inline({ text }) {
   ))
 }
 
+function WorkHeading({ text }) {
+  const separator = text.indexOf(' · ')
+  if (separator < 0) return <Inline text={text} />
+  const roles = text.slice(separator + 3).split('; ')
+  return (
+    <>
+      <Inline text={text.slice(0, separator)} />{' · '}
+      {roles.map((role, index) => (
+        <Fragment key={index}>
+          {index > 0 && '; '}
+          <span className="cv-role-phrase"><Inline text={role} /></span>
+        </Fragment>
+      ))}
+    </>
+  )
+}
+
 function Bullets({ items, alignPeriods = false }) {
   return items.length > 0 && (
     <ul className="onepager-bullets">
@@ -73,9 +90,10 @@ export default function OnePager() {
             <div className="onepager-entry" key={index}>
               {entry.rows.map((row, rowIndex) => {
                 const Tag = rowIndex === 0 ? 'h3' : 'p'
+                const RowText = section.id === 'experience' && rowIndex === 0 ? WorkHeading : Inline
                 return (
                   <div className="onepager-row" key={rowIndex}>
-                    <Tag className="onepager-row-main"><Inline text={row.left} /></Tag>
+                    <Tag className="onepager-row-main"><RowText text={row.left} /></Tag>
                     <span className="onepager-period"><Inline text={row.right} /></span>
                   </div>
                 )

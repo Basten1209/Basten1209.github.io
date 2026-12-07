@@ -29,6 +29,7 @@
 }
 
 :root {
+  --cv-font-family: 'Spectral Resume', Georgia, serif;
   --background: #f7f8fa;
   --foreground: #0b0d12;
   --card: #fff;
@@ -527,7 +528,7 @@
   white-space: nowrap;
 }
 .cv-document {
-  font-family: 'Spectral Resume', 'Times New Roman', 'Pretendard Variable', serif;
+  font-family: var(--cv-font-family);
   color: #111;
   font-size: 16px;
   line-height: 1.35;
@@ -1186,30 +1187,6 @@
     justify-content: start;
     margin-bottom: 26px;
   }
-  .cv-document {
-    font-size: 15px;
-  }
-  .cv-document-header h2 {
-    font-size: 31px;
-  }
-  .cv-document-header p {
-    font-size: 14px;
-  }
-  .cv-entry-top {
-    flex-direction: column;
-    gap: 2px;
-  }
-  .cv-period {
-    max-width: none;
-    text-align: left;
-  }
-  .cv-section > h2 {
-    font-size: 17px;
-  }
-  .cv-bullets,
-  .cv-qualifications ul {
-    padding-left: 22px;
-  }
   .pdf-dialog {
     padding: 17px;
   }
@@ -1218,6 +1195,40 @@
   }
   .pdf-canvas-container {
     padding: 8px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .cv-shell {
+    font-family: var(--cv-font-family);
+  }
+  .onepager, .cv-document {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .onepager-header h2, .cv-document-header h2 { font-size: 31px; }
+  .onepager-header p, .cv-document-header p { font-size: 14px; line-height: 1.6; }
+  .onepager-section > h2, .cv-section > h2 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .onepager-entry, .cv-entry { margin-bottom: 22px; }
+  .cv-entry-top { flex-direction: column; gap: 2px; }
+  .cv-role { display: block; font-size: 15px; }
+  .cv-role-phrase { display: inline-block; max-width: 100%; }
+  .onepager-period, .cv-period {
+    max-width: 100%;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+  .onepager-bullets, .cv-bullets, .cv-qualifications ul {
+    margin-top: 8px;
+    padding-left: 22px;
+  }
+  .onepager-bullets li + li, .cv-bullets li + li, .cv-qualifications li + li {
+    margin-top: 5px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

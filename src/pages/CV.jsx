@@ -78,8 +78,10 @@ function CVEntry({ entry, section, continuation }) {
           {role && section !== 'education' && (
             <span className="cv-role">
               {entry.team && <>{entry.team} · </>}
-              <em>{role}</em>
-              {entry.employmentType && <> ({entry.employmentType})</>}
+              <span className="cv-role-phrase">
+                <em>{role}</em>
+                {entry.employmentType && <> ({entry.employmentType})</>}
+              </span>
             </span>
           )}
         </div>

@@ -164,7 +164,7 @@ test('project filters preserve chronology, reload, history, and featured deep li
   await expect(page.locator('#project-lift')).toBeInViewport()
   await expect(page.locator('.project-entry')).toHaveCount(config.projects.length)
 })
-test('One-pager is the default CV and its PDF contains the same content on one page', async ({ page, request }) => {
+test('One-pager is the default CV and its PDF contains the same content on one page', async ({ page, request, isMobile }) => {
   await page.goto('/#cv')
   const document = page.getByRole('article', { name: 'One-pager CV', exact: true })
   await expect(document).toBeVisible()
@@ -176,6 +176,11 @@ test('One-pager is the default CV and its PDF contains the same content on one p
   await expect(document.locator('[data-section="summary"] li')).toHaveCount(0)
   await expect(document.locator('[data-section="summary"] > p')).toHaveCount(1)
   const work = document.locator('[data-section="experience"]')
+  if (isMobile) {
+    await expect(document).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    await expect(work.locator('.onepager-period').first()).toHaveCSS('font-family', /Spectral Resume/)
+    await expect(work.locator('h3 > strong').first()).toHaveCSS('display', 'block')
+  }
   await expect(work.locator('.onepager-entry')).toHaveCount(4)
   await expect(work.locator('.onepager-entry').first().locator('h3')).toHaveText('B-Harvest TechBD · Technical Writer (Internship); Researcher (Freelance)')
   await expect(work.locator('.onepager-entry').first().locator('em')).toHaveText(['Technical Writer', 'Researcher'])
@@ -204,10 +209,10 @@ test('One-pager is the default CV and its PDF contains the same content on one p
   await expect(page.locator('.cv-toolbar')).toBeHidden()
   await expect(page.locator('.cv-downloads')).toBeHidden()
   await expect(document).toBeVisible()
-  expect(await document.innerText()).toBe(screenContent)
+  await expect(document).toHaveText(screenContent, { useInnerText: true })
 })
 
-test('All CV preserves the archive and supports reload, browser history, and printing', async ({ page }) => {
+test('All CV preserves the archive and supports reload, browser history, and printing', async ({ page, isMobile }) => {
   await page.goto('/#cv')
   await page.getByRole('tab', { name: 'All', exact: true }).click()
   await expect(page).toHaveURL(/\/cv\/all\/$/)
@@ -240,6 +245,10 @@ test('All CV preserves the archive and supports reload, browser history, and pri
   await expect(document.locator('.cv-section > h2').first()).toHaveText('Education')
   await expect(document.locator('.cv-section > h2').first()).toHaveCSS('text-transform', 'none')
   const bithumb = document.locator('[data-entry="experience-6"]')
+  if (isMobile) {
+    await expect(bithumb.locator('.cv-period')).toHaveCSS('font-family', /Spectral Resume/)
+    await expect(bithumb.locator('.cv-role')).toHaveCSS('display', 'block')
+  }
   await expect(bithumb.locator('li strong')).toHaveText(['8 reports', 'Independently authored', '2023 ETH Upgrade'])
   await expect(bithumb.locator('.cv-role em')).toHaveText('Researcher')
   await expect(bithumb.locator('.cv-role')).toContainText('Research Center · Researcher (Internship)')
@@ -254,7 +263,7 @@ test('All CV preserves the archive and supports reload, browser history, and pri
   await page.emulateMedia({ media: 'print' })
   await expect(page.locator('.site-header')).toBeHidden()
   await expect(document).toBeVisible()
-  expect(await document.innerText()).toBe(screenContent)
+  await expect(document).toHaveText(screenContent, { useInnerText: true })
   await page.emulateMedia({ media: 'screen' })
   await page.goBack()
   await expect(page.getByRole('tab', { name: 'One-pager', exact: true })).toHaveAttribute('aria-selected', 'true')
