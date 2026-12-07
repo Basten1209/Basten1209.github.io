@@ -911,5 +911,30 @@
     "importance": true,
     "crypto": true,
     "id": "history-074"
+  },
+  {
+    "start": "2026.12",
+    "end": "2026.12",
+    "tags": [
+      "Taejae Research Foundation",
+      "FBDA Lab",
+      "Research Grant"
+    ],
+    "contents": "Selected for the Taejae Research Grant (Undergraduate, ₩10M) to analyze Korea’s global competitiveness in digital finance from December 2026 through November 2027.",
+    "importance": true,
+    "crypto": false,
+    "id": "history-075"
+  },
+  {
+    "start": "2026.12",
+    "end": "2026.12",
+    "tags": [
+      "Mirae Asset Park Hyeon Joo Foundation",
+      "Scholarship"
+    ],
+    "contents": "Selected for the 36th cohort of the Mirae Asset Overseas Exchange Scholarship (₩6.5M).",
+    "importance": true,
+    "crypto": false,
+    "id": "history-076"
   }
 ]

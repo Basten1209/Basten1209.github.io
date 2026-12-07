@@ -18,6 +18,7 @@ Aspiring **quantitative researcher** specializing in **cryptocurrency**, combini
 
 *Exchange Student, Division of Mathematical Sciences* | (Incoming) Jan 2027 - May 2027
 
+- Mirae Asset Overseas Exchange Scholarship (36th cohort, ₩6.5M) · Selected Dec 2026
 - Scholarships: Overseas Exchange Scholar (₩3.5M) · IME Global Scholar (₩2M)
 
 ## Work experience
@@ -56,6 +57,7 @@ Aspiring **quantitative researcher** specializing in **cryptocurrency**, combini
 **[FBDA Lab](https://sites.google.com/view/minseokshin/home)** (Advisor: Prof. Min-Seok Shin), POSTECH | Jun 2025 - Dec 2025, Jun 2026 - Present
 
 - Researching financial data analysis, focusing on high-dimensional statistics and high-frequency data
+- **Taejae Research Grant** (**₩10M**) · Korea’s Global Competitiveness in Digital Finance · Dec 2026 - Nov 2027
 - Selected as an **Outstanding STEM Talent Career Development Scholar** (**₩12M**) by BrainKorea21
 
 **[DPNM Lab](http://dpnm.postech.ac.kr/)** (Advisor: Prof. James Won-Ki Hong), POSTECH | Jun 2022 - Aug 2022
