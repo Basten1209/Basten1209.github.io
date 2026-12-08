@@ -1230,6 +1230,10 @@
   .onepager-bullets li + li, .cv-bullets li + li, .cv-qualifications li + li {
     margin-top: 5px;
   }
+  .cv-shell :is([data-section='education'], [data-section='research']) li {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,

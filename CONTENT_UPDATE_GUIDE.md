@@ -66,7 +66,7 @@
 - Selected Awards의 bullet 마지막 ` | 연도`는 화면에서 구분선을 표시하지 않고 오른쪽 굵은 연도로 배치합니다.
 - Publication은 책 제목·ISBN·기울임 Co-Author를 한 행에 쓰고, 마지막 열에는 출간일을 둡니다. 위치나 별도 역할 행을 추가하지 않습니다.
 - 장학금은 **Outstanding STEM Talent Career Development Scholar** (**₩12M**) by BrainKorea21로 한 줄에 표기하고 지원 기간은 생략합니다. 금액은 Scholar 바로 뒤 괄호에 넣습니다. 사이트의 원화 금액은 `₩2.5M`, `₩12M`처럼 원화 기호를 숫자 앞에 붙여 통일합니다.
-- Education의 POSTECH 아래에는 `Scholarship: Nobel Week 2025 Overseas Assignment Scholar (₩2.5M)`을 표시합니다. Nanyang Technological University는 약어 없이 표기하고, 세 장학금은 각각 별도 bullet로 나열합니다. 미래에셋 장학금에는 기수와 금액 뒤에 지원기관의 영문명을 적습니다.
+- Education의 POSTECH 아래에는 `Scholarship: Nobel Week 2025 Overseas Assignment Scholar (₩2.5M)`을 표시합니다. Nanyang Technological University는 약어 없이 표기합니다. 미래에셋 장학금에는 기수와 금액 뒤에 재단의 영문명을 적습니다. Overseas Exchange Scholar와 IME Global Scholar는 한 bullet에 묶고 각각 `by POSTECH`와 `by POSTECH IME`를 적습니다. 모바일에서 재단명과 짧은 지원기관 표기를 묶는 줄바꿈 방지 공백을 유지합니다.
 
 본문은 데스크톱·인쇄에서 **10pt**로 유지하며, 남는 공간은 추후 항목 추가를 위해 남깁니다. 회사명·직급·날짜는 데스크톱과 인쇄에서 한 줄로 배치합니다. 모바일에서는 읽기 쉽도록 줄을 나눕니다. One-pager 전용 스타일은 `src/components/one-pager.css`, 렌더러는 `src/components/OnePager.jsx`, 제한된 Markdown 파서는 `src/lib/one-pager.mjs`입니다. Spectral 폰트는 `assets/fonts/spectral/`에서 로컬로 제공합니다.
 
