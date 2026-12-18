@@ -936,5 +936,20 @@
     "importance": true,
     "crypto": false,
     "id": "history-076"
+  },
+  {
+    "start": "2026.12",
+    "end": "2026.12",
+    "tags": [
+      "Solana",
+      "CoinGecko",
+      "Superteam",
+      "Competition"
+    ],
+    "contents": "Participated in the Analytics, Data & Media track of the Long Tail Solana Hackathon with NAVRIFT.",
+    "importance": false,
+    "crypto": true,
+    "id": "history-077",
+    "href": "#projects/navrift"
   }
 ]
