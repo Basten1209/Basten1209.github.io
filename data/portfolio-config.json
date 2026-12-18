@@ -887,6 +887,40 @@
   ],
   "projects": [
     {
+      "id": "navrift",
+      "title": "NAVRIFT",
+      "subtitle": "SOL Treasury Risk Tracker",
+      "year": "2026",
+      "category": "Hackathon",
+      "status": "Completed",
+      "description": "A dashboard that uses CoinGecko data and SEC filings to show whether public companies hold enough SOL to cover their net debt. Users can simulate a price drop and compare shortfalls with and without locked SOL.",
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "Next.js",
+        "D3"
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://navrift.vercel.app/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Basten1209/sol-treasury-risk-tracker"
+        }
+      ],
+      "audiences": [
+        "finance",
+        "crypto"
+      ],
+      "date": "2026-12",
+      "context": {
+        "type": "Competition",
+        "name": "Long Tail Solana Hackathon (Analytics, Data & Media)"
+      }
+    },
+    {
       "id": "run2-guryongpo",
       "title": "RUN2 Guryongpo",
       "subtitle": "Travel after the finish line",
