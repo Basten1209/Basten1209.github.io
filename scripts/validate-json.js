@@ -21,7 +21,7 @@ function validatePortfolio(config, history, fileExists = (p) => fs.existsSync(pa
   for (const field of ['profile', 'resumes', 'reports', 'publications', 'projects', 'cv'])
     requireField(config, field, 'portfolio')
   if (errors.length) return errors
-  for (const field of ['name', 'email', 'image', 'tagline', 'heroIdentity'])
+  for (const field of ['name', 'email', 'image', 'imageAlt', 'tagline', 'heroIdentity'])
     requireField(config.profile, field, 'profile')
   localFile(config.profile.image, 'profile')
   for (const { section, id } of config.profile.background || []) {

@@ -18,6 +18,23 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://**/*', (route) => route.abort())
 })
 
+test('search and social previews use the visible portrait, separately from the favicon', async ({ page }) => {
+  await page.goto('/')
+  const portrait = page.locator('.hero-portrait')
+  const src = await portrait.getAttribute('src')
+  expect(src).not.toBe('/assets/images/profile.jpg')
+  const image = new URL(src, origin).href
+  const [width, height] = await portrait.evaluate((img) => [img.naturalWidth, img.naturalHeight])
+  expect(width).toBeGreaterThan(0)
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', image)
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', image)
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', String(width))
+  await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', String(height))
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('type', 'image/png')
+  const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())
+  expect(data['@graph'].find((item) => item['@type'] === 'ProfilePage').primaryImageOfPage).toBe(image)
+})
+
 test('every public URL serves full HTML, unique metadata, and working local assets', async ({ page, request }) => {
   const titles = new Set()
   const descriptions = new Set()

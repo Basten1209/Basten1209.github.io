@@ -19,6 +19,7 @@
 ## 자동 생성 설정
 
 - `src/lib/seo.mjs`: 페이지별 제목·설명·canonical·Open Graph·Twitter 카드, JSON-LD, 사이트맵의 단일 원본.
+- 홈 사진은 `data/portfolio-config.json`의 `profile.image`와 `profile.imageAlt`에서 관리합니다. 사진을 교체할 때는 새 파일명을 쓰고 공유용 이미지의 실제 형식·크기도 확인합니다. 홈 본문, `Person.image`, 홈의 `primaryImageOfPage`, 공유 카드와 사이트맵의 `image:loc`가 같은 사진을 가리킵니다. 검색 결과의 작은 파비콘은 별도로 관리합니다.
 - JSON-LD: Person(한국어 이름 포함), WebSite, ProfilePage/CollectionPage/WebPage, BreadcrumbList, 작품 목록, 책의 서지 정보. 확인되지 않은 직책·소속이나 단독 저자 표기를 추가하지 않습니다.
 - `scripts/prerender.mjs`: 공개 페이지마다 `dist/<path>/index.html` 생성. 기존 컴포넌트와 데이터를 그대로 사용하며 별도 검색봇 전용 본문은 없습니다.
 - `dist/sitemap.xml`: 실제 HTML을 생성하는 canonical 주소만 포함. 필터 쿼리·해시·외부 글 주소는 제외합니다. 확인된 페이지 수정일이 없으므로 `lastmod`를 빌드 시각으로 만들어 넣지 않습니다.

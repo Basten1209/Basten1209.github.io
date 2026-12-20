@@ -16,7 +16,7 @@ export default function Home({ config }) {
         <img
           className="hero-portrait"
           src={siteHref(config.profile.image)}
-          alt="Seungjun Oh’s penguin avatar"
+          alt={config.profile.imageAlt}
           width="220"
           height="220"
           fetchPriority="high"

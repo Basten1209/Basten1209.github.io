@@ -3,7 +3,10 @@ import { writingItems } from './portfolio.mjs'
 
 export function sitePages(config) {
   return [
-    { path: '/', title: `${config.profile.name} | Digital Asset Markets & Blockchain Research`, description: config.profile.tagline, type: 'ProfilePage' },
+    {
+      path: '/', title: `${config.profile.name} | Digital Asset Markets & Blockchain Research`,
+      description: config.profile.tagline, type: 'ProfilePage', primaryImage: config.profile.image,
+    },
     { path: '/writing/', title: `Writing & Publications | ${config.profile.name}`, description: `Articles, research reports, paper reviews, and a co-authored book by ${config.profile.name}, covering blockchain, digital assets, and financial econometrics.`, type: 'CollectionPage' },
     { path: '/projects/', title: `Research & Projects | ${config.profile.name}`, description: `Explore ${config.profile.name}'s research, software, and coursework projects in quantitative finance, blockchain, digital assets, and AI.`, type: 'CollectionPage' },
     { path: '/cv/', title: `CV | ${config.profile.name}`, description: `${config.profile.name}'s one-page CV: education, work, research, publications, selected awards, and certifications. Download the English resume.`, type: 'ProfilePage' },
@@ -33,6 +36,7 @@ export function structuredData(page, config) {
     },
   ]
   const webpage = graph[2]
+  if (page.primaryImage) webpage.primaryImageOfPage = absoluteUrl(page.primaryImage)
   if (page.path !== '/') {
     const parents = page.book ? [['Writing', '/writing/']]
       : page.path === '/cv/all/' ? [['CV', '/cv/']] : []
@@ -74,7 +78,8 @@ export function renderHead(page, config) {
   const title = escapeHtml(page.title)
   const description = escapeHtml(page.description)
   const url = escapeHtml(absoluteUrl(page.path))
-  const image = escapeHtml(absoluteUrl(config.profile.image))
+  const image = escapeHtml(absoluteUrl(page.primaryImage || config.profile.image))
+  const imageAlt = escapeHtml(config.profile.imageAlt)
   const json = JSON.stringify(structuredData(page, config)).replace(/</g, '\\u003c')
   return `<title>${title}</title>
   <meta name="description" content="${description}">
@@ -88,15 +93,29 @@ export function renderHead(page, config) {
   <meta property="og:url" content="${url}">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="${image}">
-  <meta property="og:image:alt" content="Seungjun Oh’s penguin avatar">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="640">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="${imageAlt}">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="${image}">
-  <meta name="twitter:image:alt" content="Seungjun Oh’s penguin avatar">
+  <meta name="twitter:image:alt" content="${imageAlt}">
   <script type="application/ld+json">${json}</script>`
 }
 
 export function renderSitemap(config) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitePages(config).map((page) => `  <url><loc>${escapeHtml(absoluteUrl(page.path))}</loc></url>`).join('\n')}\n</urlset>\n`
+  const urls = sitePages(config).map((page) => {
+    const loc = escapeHtml(absoluteUrl(page.path))
+    const image = page.primaryImage
+      ? `<image:image><image:loc>${escapeHtml(absoluteUrl(page.primaryImage))}</image:loc></image:image>`
+      : ''
+    return `  <url><loc>${loc}</loc>${image}</url>`
+  })
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.join('\n')}
+</urlset>
+`
 }
