@@ -45,6 +45,8 @@ test('every public URL serves full HTML, unique metadata, and working local asse
     expect(html).toContain(content)
     expect(html).toContain('<h1')
     expect(html).not.toContain('<!--seo-head-->')
+    const head = html.split('</head>')[0]
+    expect(head.includes('name="google-site-verification"')).toBe(url === '/')
     // Assert these are real deployable files, not Vite's SPA fallback.
     expect(existsSync(path.join('dist', url, 'index.html'))).toBe(true)
     await page.goto(url)

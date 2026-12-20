@@ -80,8 +80,13 @@ export function renderHead(page, config) {
   const url = escapeHtml(absoluteUrl(page.path))
   const image = escapeHtml(absoluteUrl(page.primaryImage || config.profile.image))
   const imageAlt = escapeHtml(config.profile.imageAlt)
+  // Search Console periodically rechecks this public tag on the homepage.
+  const verification = page.path === '/'
+    ? '<meta name="google-site-verification" content="fPqH5bjqCES2PDA7hwqF_efaKl4LozE11TqmaFeS_Vg">'
+    : ''
   const json = JSON.stringify(structuredData(page, config)).replace(/</g, '\\u003c')
   return `<title>${title}</title>
+  ${verification}
   <meta name="description" content="${description}">
   <meta name="author" content="${escapeHtml(config.profile.name)}">
   <meta name="robots" content="index, follow, max-image-preview:large">

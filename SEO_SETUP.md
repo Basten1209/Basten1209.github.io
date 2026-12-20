@@ -33,7 +33,7 @@ Google의 [AI 검색 가이드](https://developers.google.com/search/docs/fundam
 저장소 변경만으로 Search Console의 소유권 확인이나 색인 요청이 완료되지는 않습니다.
 
 1. 기존 GitHub Actions 워크플로로 **`dist/`**를 배포합니다. Pages 소스는 GitHub Actions, 도메인은 `seungjun.site`를 유지합니다.
-2. [Google Search Console](https://search.google.com/search-console)에서 기존 속성을 선택합니다. 없다면 도메인 속성을 만들고 화면에서 발급한 DNS TXT 값으로 소유권을 확인합니다. 임의의 인증 토큰을 코드에 넣지 않습니다.
+2. [Google Search Console](https://search.google.com/search-console)에서 `https://seungjun.site/` URL 접두어 속성을 선택합니다. 소유권은 Google이 발급한 공개 HTML 태그로 확인합니다. Google은 인증 상태를 주기적으로 재확인하므로 `src/lib/seo.mjs`에서 홈에만 출력하는 `google-site-verification` 태그를 유지합니다.
 3. Sitemaps에서 `https://seungjun.site/sitemap.xml`을 제출합니다. robots.txt에도 같은 주소가 있으므로 크롤러가 발견할 수 있습니다. [Google 사이트맵 제출 안내](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
 4. 홈·Writing·Projects·CV를 [URL 검사](https://support.google.com/webmasters/answer/9012289)로 확인하고 라이브 테스트 후 색인 생성을 요청합니다. canonical, 본문, 리소스 접근 여부를 확인합니다.
 5. Bing Webmaster Tools를 사용하는 경우 같은 사이트맵을 제출합니다. 이후 검색 관리 도구에서 색인 상태·노출·클릭 변화를 확인합니다.
